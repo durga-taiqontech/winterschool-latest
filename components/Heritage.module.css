@@ -1,0 +1,116 @@
+/* Heritage — a full-width gallery band with an evening programme strip. */
+
+.head {
+  max-width: 720px;
+  margin-bottom: clamp(2.4rem, 5vw, 4rem);
+}
+
+.title {
+  font-size: clamp(2.1rem, 4.6vw, 3.6rem);
+  margin-bottom: 1.4rem;
+}
+
+.para {
+  color: rgba(248, 240, 223, 0.82);
+}
+
+/* the gallery band — wide, framed, captioned over a dark scrim */
+
+.figure {
+  position: relative;
+  margin: 0;
+  padding: 13px;
+  border: 1px solid rgba(213, 163, 59, 0.35);
+}
+
+.parallax {
+  position: relative;
+  aspect-ratio: 500 / 218;
+  overflow: hidden;
+}
+
+.scrim {
+  position: absolute;
+  inset: 13px;
+  background: linear-gradient(
+    180deg,
+    rgba(7, 31, 22, 0) 45%,
+    rgba(7, 31, 22, 0.82) 100%
+  );
+  pointer-events: none;
+}
+
+.caption {
+  position: absolute;
+  left: clamp(1.4rem, 3.5vw, 2.6rem);
+  right: clamp(1.4rem, 3.5vw, 2.6rem);
+  bottom: clamp(1.2rem, 3vw, 2.2rem);
+  font-size: 0.82rem;
+  letter-spacing: 0.05em;
+  color: rgba(248, 240, 223, 0.85);
+  max-width: 52ch;
+}
+
+/* the evening programme strip */
+
+.themes {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1rem, 2.5vw, 1.8rem);
+  margin-top: clamp(2.2rem, 4.5vw, 3.4rem);
+  border-top: 1px solid rgba(248, 240, 223, 0.16);
+  padding-top: clamp(1.6rem, 3vw, 2.4rem);
+}
+
+.themeItem {
+  position: relative;
+  padding-left: 0.9rem;
+}
+
+.themeItem::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.15rem;
+  bottom: 0.15rem;
+  width: 1px;
+  background: rgba(213, 163, 59, 0.45);
+}
+
+.themeIndex {
+  font-family: var(--font-quote);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--gold);
+}
+
+.themeTitle {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.15rem;
+  margin-top: 0.45rem;
+}
+
+.themeNote {
+  margin-top: 0.35rem;
+  font-size: 0.83rem;
+  letter-spacing: 0.02em;
+  line-height: 1.55;
+  color: rgba(248, 240, 223, 0.6);
+}
+
+@media (max-width: 900px) {
+  .themes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .parallax {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+@media (max-width: 560px) {
+  .themes {
+    grid-template-columns: 1fr;
+  }
+}

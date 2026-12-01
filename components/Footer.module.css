@@ -1,0 +1,73 @@
+/* Footer — the closing colophon. */
+
+.footer {
+  background: var(--green-deeper);
+  color: var(--ivory-dim);
+  padding-block: clamp(3rem, 6vw, 4.5rem) 2rem;
+  text-align: center;
+  border-top: 1px solid rgba(213, 163, 59, 0.14);
+}
+
+.name {
+  margin-top: 1.4rem;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.3rem, 2.6vw, 1.8rem);
+  color: var(--ivory);
+}
+
+.meta {
+  margin-top: 0.6rem;
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 2rem;
+  margin-block: 2.2rem;
+}
+
+.navLink {
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  transition: color 0.3s var(--ease);
+}
+
+.navLink:hover {
+  color: var(--gold-bright);
+}
+
+.footer :global(.hairline) {
+  max-width: 420px;
+  margin-inline: auto;
+}
+
+.base {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.8rem;
+  margin-top: 1.6rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+}
+
+.copyright {
+  color: rgba(248, 240, 223, 0.55);
+}
+
+.map {
+  color: var(--gold);
+  border-bottom: 1px solid rgba(213, 163, 59, 0.4);
+  padding-bottom: 0.2rem;
+  transition: color 0.3s var(--ease);
+}
+
+.map:hover {
+  color: var(--gold-bright);
+}

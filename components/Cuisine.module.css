@@ -1,0 +1,102 @@
+/* Cuisine — warm ivory spread with an arched, jharokha-style photograph. */
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 54fr) minmax(0, 46fr);
+  gap: clamp(2.5rem, 6vw, 6rem);
+  align-items: center;
+}
+
+.title {
+  font-size: clamp(2.1rem, 4.4vw, 3.5rem);
+  margin-bottom: 1.6rem;
+}
+
+.para {
+  color: rgba(57, 39, 25, 0.86);
+  max-width: 52ch;
+}
+
+/* the spread index */
+
+.spread {
+  margin-top: 2.6rem;
+  border-top: 1px solid rgba(57, 39, 25, 0.18);
+}
+
+.spreadItem {
+  display: flex;
+  gap: 1.3rem;
+  padding-block: 1.4rem;
+  border-bottom: 1px solid rgba(57, 39, 25, 0.18);
+}
+
+.spreadNumeral {
+  font-family: var(--font-quote);
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--gold);
+  min-width: 2.1rem;
+  padding-top: 0.1rem;
+}
+
+.spreadTitle {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.18rem;
+  color: var(--green-deep);
+  margin-bottom: 0.35rem;
+}
+
+.spreadText {
+  font-size: 0.93rem;
+  line-height: 1.6;
+  color: rgba(57, 39, 25, 0.75);
+  max-width: 44ch;
+}
+
+/* arched figure */
+
+.figure {
+  margin: 0;
+  justify-self: center;
+  width: min(100%, 460px);
+}
+
+.archWrap {
+  position: relative;
+  aspect-ratio: 4 / 5.1;
+  border-radius: 999px 999px 14px 14px;
+  overflow: hidden;
+  box-shadow: 0 30px 60px -30px rgba(57, 39, 25, 0.4);
+}
+
+.archOutline {
+  position: absolute;
+  inset: -14px;
+  border: 1px solid rgba(213, 163, 59, 0.55);
+  border-radius: 999px 999px 14px 14px;
+  z-index: 1;
+  pointer-events: none;
+}
+
+
+
+.caption {
+  margin-top: 1.6rem;
+  text-align: center;
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  color: rgba(57, 39, 25, 0.65);
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .figure {
+    order: -1;
+    width: min(100%, 400px);
+  }
+}

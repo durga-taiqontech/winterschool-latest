@@ -1,0 +1,96 @@
+/* Details — an ivory ledger of dates and particulars. */
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
+  gap: clamp(2.5rem, 7vw, 6.5rem);
+  align-items: start;
+}
+
+.header {
+  position: relative;
+}
+
+.title {
+  font-size: clamp(2.2rem, 4.8vw, 3.6rem);
+  margin-bottom: 1.2rem;
+}
+
+.note {
+  font-family: var(--font-quote);
+  font-style: italic;
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  line-height: 1.55;
+  color: rgba(57, 39, 25, 0.78);
+  max-width: 30ch;
+}
+
+/* engraved date mark */
+
+.dateMark {
+  margin-top: 2.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  padding-left: 1.1rem;
+  border-left: 2px solid var(--gold);
+}
+
+.dateNumber {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(3rem, 6vw, 4.6rem);
+  line-height: 1;
+  color: var(--green-deep);
+}
+
+.dateMonth {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.36em;
+  text-transform: uppercase;
+  color: rgba(57, 39, 25, 0.62);
+}
+
+/* ledger */
+
+.ledger {
+  border-top: 1px solid rgba(57, 39, 25, 0.28);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(130px, 0.4fr) 1fr;
+  gap: 1rem;
+  padding-block: clamp(1.1rem, 2vw, 1.5rem);
+  border-bottom: 1px solid rgba(57, 39, 25, 0.2);
+  transition: background-color 0.35s var(--ease);
+}
+
+.row:hover {
+  background: rgba(213, 163, 59, 0.07);
+}
+
+.rowLabel {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(57, 39, 25, 0.55);
+  padding-top: 0.25rem;
+}
+
+.rowValue {
+  font-family: var(--font-quote);
+  font-size: clamp(1.15rem, 2vw, 1.45rem);
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--green-deep);
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+}

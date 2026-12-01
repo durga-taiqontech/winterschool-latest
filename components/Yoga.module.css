@@ -1,0 +1,93 @@
+/* Yoga — full-bleed immersive band with a cinematic reveal. */
+
+.yoga {
+  position: relative;
+  padding-block: clamp(3rem, 7vw, 6rem);
+  background: var(--green-deeper);
+  overflow: hidden;
+}
+
+.figure {
+  position: relative;
+  margin: 0;
+  height: min(88vh, 780px);
+  overflow: hidden;
+}
+
+.parallax {
+  position: absolute;
+  inset: -70px 0;
+}
+
+
+
+.shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(7, 31, 22, 0.55) 0%,
+      rgba(7, 31, 22, 0.2) 30%,
+      rgba(7, 31, 22, 0.35) 62%,
+      rgba(7, 31, 22, 0.88) 100%
+    );
+}
+
+/* centered content over the image */
+
+.content {
+  position: relative;
+  margin-top: calc(-1 * min(88vh, 780px));
+  height: min(88vh, 780px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  text-align: center;
+  padding-bottom: clamp(2.5rem, 6vh, 4.5rem);
+  pointer-events: none;
+  color: var(--ivory);
+}
+
+.content > * {
+  pointer-events: auto;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2.4rem, 6vw, 4.6rem);
+  line-height: 1.06;
+  text-wrap: balance;
+  margin-bottom: 1.3rem;
+  text-shadow: 0 2px 30px rgba(7, 31, 22, 0.5);
+}
+
+.body {
+  font-family: var(--font-quote);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.2rem, 2.6vw, 1.7rem);
+  color: rgba(248, 240, 223, 0.94);
+  max-width: 30ch;
+  text-wrap: balance;
+}
+
+.bodySmall {
+  margin-top: 0.9rem;
+  font-size: 0.9rem;
+  letter-spacing: 0.06em;
+  color: rgba(248, 240, 223, 0.68);
+}
+
+@media (max-width: 640px) {
+  .figure,
+  .content {
+    height: 78vh;
+  }
+
+  .content {
+    margin-top: -78vh;
+  }
+}

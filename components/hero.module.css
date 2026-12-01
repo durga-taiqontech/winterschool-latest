@@ -1,0 +1,178 @@
+/* Hero — full-viewport cinematic opening over the temple image. */
+
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.imageLayer {
+  position: absolute;
+  inset: -12% 0;
+  z-index: -1;
+}
+
+.imageScale {
+  position: absolute;
+  inset: 0;
+}
+
+
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(9, 45, 31, 0.72) 0%,
+      rgba(9, 45, 31, 0.42) 34%,
+      rgba(9, 45, 31, 0.56) 66%,
+      rgba(7, 31, 22, 0.92) 100%
+    ),
+    radial-gradient(
+      90% 70% at 50% 42%,
+      rgba(7, 31, 22, 0) 40%,
+      rgba(7, 31, 22, 0.55) 100%
+    );
+}
+
+/* content */
+
+.content {
+  padding-block: calc(var(--nav-h) + 3rem) 7rem;
+  max-width: 900px;
+  text-align: left;
+}
+
+.label {
+  margin-bottom: 1.6rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.label::before {
+  content: "";
+  width: 34px;
+  height: 1px;
+  background: var(--gold);
+  opacity: 0.8;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2.75rem, 8.2vw, 6.1rem);
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  text-shadow: 0 2px 32px rgba(7, 31, 22, 0.45);
+}
+
+.titleAmp {
+  display: inline-block;
+  font-family: var(--font-quote);
+  font-style: italic;
+  font-size: 0.62em;
+  color: var(--gold-bright);
+  vertical-align: baseline;
+}
+
+.subtitle {
+  margin-top: 1.5rem;
+  max-width: 34rem;
+  font-family: var(--font-quote);
+  font-size: clamp(1.15rem, 2.4vw, 1.5rem);
+  font-weight: 500;
+  font-style: italic;
+  color: rgba(248, 240, 223, 0.92);
+  line-height: 1.5;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem 1.1rem;
+  margin-top: 2rem;
+  font-size: 0.82rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ivory-dim);
+}
+
+.date {
+  color: var(--gold-bright);
+  font-weight: 600;
+}
+
+.metaDot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 2.8rem;
+}
+
+/* scroll indicator */
+
+.scroll {
+  position: absolute;
+  bottom: 2.4rem;
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.7rem;
+  color: var(--ivory-dim);
+  z-index: 1;
+}
+
+.scrollText {
+  font-size: 0.62rem;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+}
+
+.scrollLine {
+  position: relative;
+  display: block;
+  width: 1px;
+  height: 56px;
+  background: rgba(248, 240, 223, 0.22);
+  overflow: hidden;
+}
+
+.scrollDot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 18px;
+  background: linear-gradient(180deg, transparent, var(--gold-bright));
+}
+
+@media (max-width: 640px) {
+  .content {
+    padding-block: calc(var(--nav-h) + 2rem) 6rem;
+  }
+
+  .actions > :global(.btn) {
+    flex: 1 1 100%;
+  }
+
+  .scroll {
+    bottom: 1.6rem;
+  }
+}
